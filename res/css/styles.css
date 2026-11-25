@@ -565,10 +565,14 @@ h2 {
     }
 
     h1 {
-        font-size: 1rem;
+        font-size: 1.75rem;
         line-height: 1.1;
         word-break: normal;
         hyphens: auto;
+    }
+
+    .header-text-wrapper h1 {
+        font-size: 1.3rem;
     }
 }
 
