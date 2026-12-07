@@ -18,4 +18,4 @@ const initTheme = () => {
     document.documentElement.setAttribute('data-theme', initialTheme);
 };
 
-document.addEventListener('DOMContentLoaded', initTheme);
+initTheme();
