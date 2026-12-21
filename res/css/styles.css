@@ -938,6 +938,12 @@ span.cmV2ZXJzZQ.cGhvbmUK:after {
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .terminal-prompt {
+        animation: none;
+    }
+}
+
 @media (min-width: 1400px) {
     #qr-code-me {
         width: 240px;
