@@ -473,6 +473,18 @@ h2 {
     }
 }
 
+.command-prompt {
+    color: var(--accent-color);
+    user-select: none;
+}
+
+.command-comment {
+    /* wraps as a whole on small screens */
+    display: inline-block;
+    color: var(--color-status-label);
+    font-weight: normal;
+}
+
 .accent-color {
     font-family: var(--font-mono), monospace;
     font-variant-ligatures: none;

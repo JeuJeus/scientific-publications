@@ -230,7 +230,7 @@
 <main>
 
     <section id="about">
-        <h2>About Me</h2>
+        <h2 aria-label="About Me"><span class="command-prompt">$</span> cat about.md <span class="command-comment"># About Me</span></h2>
         <div class="about-me-wrapper">
             <div class="about-me-image-wrapper">
                 <load-svg id="qr-code-me" src="/res/qr-code-me-annotated.svg"
@@ -284,7 +284,7 @@
     </section>
 
     <section id="publications">
-        <h2>Scientific Publications</h2>
+        <h2 aria-label="Scientific Publications"><span class="command-prompt">$</span> ls publications/ <span class="command-comment"># Scientific Publications</span></h2>
         <ul class="publication-list">
             <li class="publication-card pending">
                 <article>
@@ -416,7 +416,7 @@
     </section>
 
     <section id="cv">
-        <h2>Curriculum Vitae</h2>
+        <h2 aria-label="Curriculum Vitae"><span class="command-prompt">$</span> git log --graph cv <span class="command-comment"># Curriculum Vitae</span></h2>
 
         <div class="git-graph" id="git-graph">
             <div class="graph-container" id="graph-container">
