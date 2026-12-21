@@ -22,8 +22,8 @@
         <nav class="imprint-nav">
             <div>
                 <a href="./index.html">↵ Home</a>
-                <a id="dark-mode-toggle" href="javascript:void(0)" onclick="toggleTheme()" aria-label="Toggle Dark Mode">Theme
-                    🌓︎</a>
+                <button type="button" id="dark-mode-toggle" data-action="toggle-theme" aria-label="Toggle Dark Mode">Theme
+                    🌓︎</button>
             </div>
             <div>
                 <a href="#imprint">Imprint</a>
@@ -159,7 +159,7 @@
         <div class="footer-column legal-info">
             <h3>Settings</h3>
             <p>
-                <button type="button" class="theme-toggle-button" onclick="toggleTheme()"
+                <button type="button" class="theme-toggle-button" data-action="toggle-theme"
                         aria-label="Toggle Dark Mode">
                     Toggle Theme 🌓︎
                 </button>

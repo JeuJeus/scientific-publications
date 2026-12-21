@@ -220,8 +220,8 @@
                 <a href="#contact">Contact</a>
             </div>
             <div id="nav-toggle">
-                <a id="dark-mode-toggle" href="javascript:void(0)" onclick="toggleTheme()"
-                   aria-label="Toggle Dark Mode">Theme &#x1F313;&#xFE0E;</a>
+                <button type="button" id="dark-mode-toggle" data-action="toggle-theme"
+                   aria-label="Toggle Dark Mode">Theme &#x1F313;&#xFE0E;</button>
             </div>
         </nav>
     </div>
@@ -251,13 +251,13 @@
                     <summary>details</summary>
                     <p>
                         This QR code actually works and encodes a link to this very website!<br>
-                        Shoutout to Russ Cox for <a href="https://research.swtch.com/qart" target="_blank">the
+                        Shoutout to Russ Cox for <a href="https://research.swtch.com/qart" target="_blank" rel="noopener">the
                         implementation</a>.
                     </p>
                     <p>
                         Also thanks to Danny Engelman for <a
                             href="https://dev.to/dannyengelman/load-file-web-component-add-external-content-to-the-dom-1nd"
-                            target="_blank">the custom DOM-element implementation</a>,
+                            target="_blank" rel="noopener">the custom DOM-element implementation</a>,
                         enabling the SVG on hover CSS effect, used to highlight my portrait in the QR code.
                     </p>
                 </details>
@@ -287,122 +287,130 @@
         <h2>Scientific Publications</h2>
         <ul class="publication-list">
             <li class="publication-card pending">
-                <div class="publication-title skeleton-text">
-                    Upcoming Publication
-                </div>
+                <article>
+                    <h3 class="publication-title skeleton-text">
+                        Upcoming Publication
+                    </h3>
 
-                <div class="publication-authors">
-                    <span class="author me">Julius Figge</span>
-                    <span class="author">...</span>
-                </div>
-
-                <div class="publication-venue">
-                    <div class="venue-name">To be announced</div>
-                    <div class="venue-meta">
-                        <span class="venue-year">Expected late 2026</span>
+                    <div class="publication-authors">
+                        <span class="author me">Julius Figge</span>
+                        <span class="author">...</span>
                     </div>
-                </div>
 
-                <div class="publication-action-bar">
-                    <div class="publication-links">
-                        <span class="button-publication status-label">In Progress</span>
+                    <div class="publication-venue">
+                        <div class="venue-name">To be announced</div>
+                        <div class="venue-meta">
+                            <span class="venue-year">Expected late 2026</span>
+                        </div>
                     </div>
-                </div>
+
+                    <div class="publication-action-bar">
+                        <div class="publication-links">
+                            <span class="button-publication status-label">In Progress</span>
+                        </div>
+                    </div>
+                </article>
             </li>
             <li id="pm-hypertraces-paper" class="publication-card preprint">
-                <div class="publication-title">
-                    Process-Mining of Hypertraces: Enabling Scalable Formal Security Verification of (Automotive)
-                    Network Architectures
-                </div>
+                <article>
+                    <h3 class="publication-title">
+                        Process-Mining of Hypertraces: Enabling Scalable Formal Security Verification of (Automotive)
+                        Network Architectures
+                    </h3>
 
-                <div class="publication-authors">
-                    <span class="author me">Julius Figge</span>
-                    <span class="author">David Knuplesch</span>
-                    <span class="author">Andreas Maletti</span>
-                    <span class="author">Dragan Zuvic</span>
-                </div>
-
-                <div class="publication-venue">
-                    <div class="venue-name">To be announced</div>
-                    <div class="venue-meta">
-                        <span class="venue-year">2026</span>
+                    <div class="publication-authors">
+                        <span class="author me">Julius Figge</span>
+                        <span class="author">David Knuplesch</span>
+                        <span class="author">Andreas Maletti</span>
+                        <span class="author">Dragan Zuvic</span>
                     </div>
-                </div>
 
-                <div class="publication-action-bar">
-                    <div class="publication-links">
-                        <span class="button-publication status-label">In Progress (Under Review)</span>
-                        <a href="https://doi.org/10.48550/arXiv.2604.21606" target="_blank"
-                           class="button-publication pdf">DOI (arXiv Long-Preprint)</a>
+                    <div class="publication-venue">
+                        <div class="venue-name">To be announced</div>
+                        <div class="venue-meta">
+                            <span class="venue-year">2026</span>
+                        </div>
                     </div>
-                </div>
+
+                    <div class="publication-action-bar">
+                        <div class="publication-links">
+                            <span class="button-publication status-label">In Progress (Under Review)</span>
+                            <a href="https://doi.org/10.48550/arXiv.2604.21606" target="_blank" rel="noopener"
+                               class="button-publication pdf">DOI (arXiv Long-Preprint)</a>
+                        </div>
+                    </div>
+                </article>
             </li>
             <li id="arh-conference-paper" class="publication-card">
-                <div class="publication-title">
-                    Attack Resilience Hyperproperties: Formal Security Analysis of (Automotive) Network Architectures
-                    under Active Compromise
-                </div>
+                <article>
+                    <h3 class="publication-title">
+                        Attack Resilience Hyperproperties: Formal Security Analysis of (Automotive) Network Architectures
+                        under Active Compromise
+                    </h3>
 
-                <div class="publication-authors">
-                    <span class="author me">Julius Figge</span>
-                    <span class="author">David Knuplesch</span>
-                    <span class="author">Andreas Maletti</span>
-                    <span class="author">Dragan Zuvic</span>
-                </div>
+                    <div class="publication-authors">
+                        <span class="author me">Julius Figge</span>
+                        <span class="author">David Knuplesch</span>
+                        <span class="author">Andreas Maletti</span>
+                        <span class="author">Dragan Zuvic</span>
+                    </div>
 
-                <div class="publication-venue">
-                    <div class="venue-name">23rd International Conference on Software Engineering and Formal Methods
+                    <div class="publication-venue">
+                        <div class="venue-name">23rd International Conference on Software Engineering and Formal Methods
+                        </div>
+                        <div class="venue-meta">
+                            <span class="venue-location">Toledo, Spain</span>
+                            <span class="venue-year">2025</span>
+                        </div>
                     </div>
-                    <div class="venue-meta">
-                        <span class="venue-location">Toledo, Spain</span>
-                        <span class="venue-year">2025</span>
-                    </div>
-                </div>
 
-                <div class="publication-action-bar">
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1007/978-3-032-10444-1_2" target="_blank"
-                           class="button-publication doi">DOI (Springer LNCS)</a>
-                        <a href="./papers/Preprint_Paper_Attack-Resilience-Hyperproperties_Figge-et-al.pdf"
-                           target="_blank"
-                           class="button-publication pdf">PDF (Preprint)</a>
+                    <div class="publication-action-bar">
+                        <div class="publication-links">
+                            <a href="https://doi.org/10.1007/978-3-032-10444-1_2" target="_blank" rel="noopener"
+                               class="button-publication doi">DOI (Springer LNCS)</a>
+                            <a href="./papers/Preprint_Paper_Attack-Resilience-Hyperproperties_Figge-et-al.pdf"
+                               target="_blank" rel="noopener"
+                               class="button-publication pdf">PDF (Preprint)</a>
+                        </div>
+                        <div class="repository-links">
+                            <a href="https://github.com/JeuJeus/ExACT" target="_blank" rel="noopener"
+                               class="button-publication repo">Prototype Repository (GitHub)</a>
+                        </div>
                     </div>
-                    <div class="repository-links">
-                        <a href="https://github.com/JeuJeus/ExACT" target="_blank"
-                           class="button-publication repo">Prototype Repository (GitHub)</a>
-                    </div>
-                </div>
+                </article>
             </li>
             <li id="survey-presentation-report" class="publication-card">
-                <div class="publication-title">
-                    Applications of Formal Verification Techniques for Security in the Context of Automotive
-                    Diagnostics - a Literature-Survey
-                </div>
+                <article>
+                    <h3 class="publication-title">
+                        Applications of Formal Verification Techniques for Security in the Context of Automotive
+                        Diagnostics - a Literature-Survey
+                    </h3>
 
-                <div class="publication-authors">
-                    <span class="author me">Julius Figge</span>
-                    <span class="author">David Knuplesch</span>
-                </div>
+                    <div class="publication-authors">
+                        <span class="author me">Julius Figge</span>
+                        <span class="author">David Knuplesch</span>
+                    </div>
 
-                <div class="publication-venue">
-                    <div class="venue-name">Presentation Report, 12th International Symposium Datamod
+                    <div class="publication-venue">
+                        <div class="venue-name">Presentation Report, 12th International Symposium Datamod
+                        </div>
+                        <div class="venue-meta">
+                            <span class="venue-location">Aveiro, Portugal</span>
+                            <span class="venue-year">2024</span>
+                        </div>
                     </div>
-                    <div class="venue-meta">
-                        <span class="venue-location">Aveiro, Portugal</span>
-                        <span class="venue-year">2024</span>
-                    </div>
-                </div>
 
-                <div class="publication-action-bar">
-                    <div class="publication-links">
-                        <a href="https://datamod2024.github.io/pdf/DataMod2024_figge.pdf" target="_blank"
-                           class="button-publication pdf">PDF (Workshop
-                            Website)</a>
-                        <a href="./papers/Presentation-Report_Survey_FV-at-Security-at-Automotive_Figge-et-al.pdf"
-                           target="_blank"
-                           class="button-publication pdf">PDF (Direct Mirror)</a>
+                    <div class="publication-action-bar">
+                        <div class="publication-links">
+                            <a href="https://datamod2024.github.io/pdf/DataMod2024_figge.pdf" target="_blank" rel="noopener"
+                               class="button-publication pdf">PDF (Workshop
+                                Website)</a>
+                            <a href="./papers/Presentation-Report_Survey_FV-at-Security-at-Automotive_Figge-et-al.pdf"
+                               target="_blank" rel="noopener"
+                               class="button-publication pdf">PDF (Direct Mirror)</a>
+                        </div>
                     </div>
-                </div>
+                </article>
             </li>
         </ul>
     </section>
@@ -660,25 +668,25 @@
             <p>
                 <small>PGP Fingerprint:</small><br>
                 <a href="https://keys.openpgp.org/search?q=B7CC+8A88+D3C4+9400+6464+435C+81C2+F596+0D1C+214E"
-                   target="_blank" class="fingerprint-link">B7CC 8A88 D3C4 9400 6464<br>435C 81C2 F596 0D1C 214E</a>
+                   target="_blank" rel="noopener" class="fingerprint-link">B7CC 8A88 D3C4 9400 6464<br>435C 81C2 F596 0D1C 214E</a>
             </p>
         </div>
 
         <div class="footer-column social-links">
             <h3>Links</h3>
             <nav class="footer-nav">
-                <a href="https://www.linkedin.com/in/juliusfigge/" target="_blank">LinkedIn</a>
-                <a href="https://scholar.google.com/citations?user=avjrQrIAAAAJ" target="_blank">Google Scholar</a>
-                <a href="https://www.semanticscholar.org/author/Julius-Figge/2394542856" target="_blank">Semantic Scholar</a>
-                <a href="https://github.com/JeuJeus" target="_blank">GitHub (Primary)</a>
-                <a href="https://github.com/juliusfigge" target="_blank">GitHub (Secondary)</a>
+                <a href="https://www.linkedin.com/in/juliusfigge/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://scholar.google.com/citations?user=avjrQrIAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+                <a href="https://www.semanticscholar.org/author/Julius-Figge/2394542856" target="_blank" rel="noopener">Semantic Scholar</a>
+                <a href="https://github.com/JeuJeus" target="_blank" rel="noopener">GitHub (Primary)</a>
+                <a href="https://github.com/juliusfigge" target="_blank" rel="noopener">GitHub (Secondary)</a>
             </nav>
         </div>
 
         <div class="footer-column legal-info">
             <h3>Settings</h3>
             <p>
-                <button type="button" class="theme-toggle-button" onclick="toggleTheme()"
+                <button type="button" class="theme-toggle-button" data-action="toggle-theme"
                         aria-label="Toggle Dark Mode">
                     Toggle Theme &#x1F313;&#xFE0E;
                 </button>

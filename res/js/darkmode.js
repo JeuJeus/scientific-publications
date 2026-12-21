@@ -18,4 +18,9 @@ const initTheme = () => {
     document.documentElement.setAttribute('data-theme', initialTheme);
 };
 
+const bindThemeToggles = () => document
+    .querySelectorAll('[data-action="toggle-theme"]')
+    .forEach(button => button.addEventListener('click', toggleTheme));
+
 initTheme();
+document.addEventListener('DOMContentLoaded', bindThemeToggles);
