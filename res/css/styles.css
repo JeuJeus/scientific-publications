@@ -14,8 +14,8 @@
     --color-heading: color-mix(in srgb, var(--color-text-primary) 92%, var(--color-contrast));
     --color-text-secondary: color-mix(in srgb, var(--color-text-primary) 85%, var(--color-contrast));
     --color-text-muted: color-mix(in srgb, var(--color-text-primary) 77%, var(--color-contrast));
-    --color-status-label: color-mix(in srgb, var(--color-text-primary) 62%, var(--color-contrast));
-    --color-pending-text: color-mix(in srgb, var(--color-text-primary) 46%, var(--color-contrast));
+    --color-status-label: color-mix(in srgb, var(--color-text-primary) 68%, var(--color-contrast));
+    --color-pending-text: color-mix(in srgb, var(--color-text-primary) 64%, var(--color-contrast));
 
     --color-border-strong: color-mix(in srgb, var(--color-text-primary) 23%, var(--color-contrast));
     --color-border-somewhat-light: color-mix(in srgb, var(--color-text-primary) 15%, var(--color-contrast));
@@ -39,7 +39,7 @@
     --color-branch-academic: color-mix(in srgb, var(--accent-color) 60%, white);
     --color-branch-work: color-mix(in srgb, var(--accent-color) 80%, white);
     --color-branch-work2: color-mix(in srgb, var(--accent-color) 70%, white);
-    --color-graph-stub: var(--color-pending-text);
+    --color-graph-stub: color-mix(in srgb, var(--color-text-primary) 46%, var(--color-contrast));
 
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Segoe UI Mono", "Noto Sans Mono", "Oxygen Mono", "Courier New", monospace;
 
@@ -58,13 +58,13 @@
     --color-text-primary: #e5e5e5;
     --color-background: #121212;
 
-    --accent-color-really-light: color-mix(in srgb, var(--accent-color) 42%, var(--color-contrast));
+    --accent-color-really-light: color-mix(in srgb, var(--accent-color) 34%, var(--color-contrast));
 
     --color-heading: var(--color-text-primary);
     --color-text-secondary: color-mix(in srgb, var(--color-text-primary) 71%, var(--color-contrast));
-    --color-text-muted: color-mix(in srgb, var(--color-text-primary) 50%, var(--color-contrast));
+    --color-text-muted: color-mix(in srgb, var(--color-text-primary) 58%, var(--color-contrast));
     --color-status-label: color-mix(in srgb, var(--accent-color) 15%, var(--color-text-secondary));
-    --color-pending-text: color-mix(in srgb, var(--color-text-primary) 41%, var(--color-contrast));
+    --color-pending-text: color-mix(in srgb, var(--color-text-primary) 60%, var(--color-contrast));
 
     --color-border-strong: color-mix(in srgb, var(--accent-color) 15%, color-mix(in srgb, var(--color-text-primary) 15%, var(--color-contrast)));
     --color-border-light: var(--accent-color-really-light);
@@ -74,7 +74,7 @@
     --color-preprint-card: var(--color-pending-card);
     --color-pending-border: color-mix(in srgb, var(--color-text-primary) 33%, var(--color-contrast));
     --color-preprint-border: var(--color-pending-border);
-    --color-skeleton-text: var(--accent-color-dark);
+    --color-skeleton-text: color-mix(in srgb, var(--accent-color) 86%, black);
     --color-qr-background: var(--color-header-footer-background);
     --color-qr-border: var(--color-border-strong);
     --color-tooltip-background: var(--color-border-strong);
