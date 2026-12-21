@@ -1,0 +1,17 @@
+# Julius Figge - Scientific Publications
+
+> PhD student at Leipzig University and Mercedes-Benz Tech Innovation GmbH, researching formal verification for cybersecurity and security protocol verification, with an emphasis on automotive security.
+
+## Publications
+
+- [Process-Mining of Hypertraces: Enabling Scalable Formal Security Verification of (Automotive) Network Architectures](https://doi.org/10.48550/arXiv.2604.21606): J. Figge, D. Knuplesch, A. Maletti, D. Zuvic. 2026, arXiv long preprint, under review.
+- [Attack Resilience Hyperproperties: Formal Security Analysis of (Automotive) Network Architectures under Active Compromise](https://doi.org/10.1007/978-3-032-10444-1_2): J. Figge, D. Knuplesch, A. Maletti, D. Zuvic. 23rd International Conference on Software Engineering and Formal Methods (SEFM), Toledo, Spain, 2025. Springer LNCS. [Preprint PDF](https://julius.figge.eu/papers/Preprint_Paper_Attack-Resilience-Hyperproperties_Figge-et-al.pdf), [prototype](https://github.com/JeuJeus/ExACT).
+- [Applications of Formal Verification Techniques for Security in the Context of Automotive Diagnostics - a Literature-Survey](https://julius.figge.eu/papers/Presentation-Report_Survey_FV-at-Security-at-Automotive_Figge-et-al.pdf): J. Figge, D. Knuplesch. Presentation report, 12th International Symposium DataMod, Aveiro, Portugal, 2024.
+
+## Profiles
+
+- [Website](https://julius.figge.eu/)
+- [Google Scholar](https://scholar.google.com/citations?user=avjrQrIAAAAJ)
+- [Semantic Scholar](https://www.semanticscholar.org/author/Julius-Figge/2394542856)
+- [GitHub](https://github.com/JeuJeus)
+- [LinkedIn](https://www.linkedin.com/in/juliusfigge/)
