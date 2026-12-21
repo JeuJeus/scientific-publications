@@ -260,6 +260,10 @@ h2 {
     font-weight: 600;
 }
 
+.project-description {
+    margin: 0.25rem 0 0.75rem;
+}
+
 .publication-action-bar {
     display: flex;
     justify-content: space-between;
@@ -293,7 +297,7 @@ h2 {
     border: 1px solid var(--accent-color);
 }
 
-.button-publication.doi, .pdf {
+.button-publication.doi, .button-publication.web, .pdf {
     background: var(--accent-color);
     color: var(--color-contrast);
 }
@@ -303,7 +307,7 @@ h2 {
     color: var(--accent-color);
 }
 
-.button-publication.doi:hover, .pdf:hover, .repo:hover {
+.button-publication.doi:hover, .button-publication.web:hover, .pdf:hover, .repo:hover {
     background: var(--accent-color-dark);
     color: var(--color-contrast);
     box-shadow: 0 2px 4px var(--color-shadow);

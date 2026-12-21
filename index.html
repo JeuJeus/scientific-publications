@@ -46,6 +46,9 @@
             },
             {
               "@id": "https://julius.figge.eu/#survey-presentation-report"
+            },
+            {
+              "@id": "https://julius.figge.eu/#graefik"
             }
           ]
         },
@@ -186,6 +189,18 @@
               "name": "Aveiro, Portugal"
             }
           }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://julius.figge.eu/#graefik",
+          "url": "https://graefik.de/",
+          "name": "Graefik",
+          "description": "Draws Traefik v3 routing as a live graph, read-only from the Traefik API.",
+          "codeRepository": "https://github.com/JeuJeus/graefik",
+          "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+          "author": {
+            "@id": "https://julius.figge.eu/#me"
+          }
         }
       ]
     }
@@ -216,6 +231,7 @@
             <div id="nav-links">
                 <a href="#about">About</a>
                 <a href="#publications">Publications</a>
+                <a href="#projects">Projects</a>
                 <a href="#cv">CV</a>
                 <a href="#contact">Contact</a>
             </div>
@@ -408,6 +424,42 @@
                             <a href="./papers/Presentation-Report_Survey_FV-at-Security-at-Automotive_Figge-et-al.pdf"
                                target="_blank" rel="noopener"
                                class="button-publication pdf">PDF (Direct Mirror)</a>
+                        </div>
+                    </div>
+                </article>
+            </li>
+        </ul>
+    </section>
+
+    <section id="projects">
+        <h2 aria-label="Projects"><span class="command-prompt">$</span> ls projects/ <span class="command-comment"># Projects</span></h2>
+        <ul class="publication-list">
+            <li id="graefik" class="publication-card">
+                <article>
+                    <h3 class="publication-title">
+                        Graefik: Traefik Routing as a Live Graph
+                    </h3>
+
+                    <p class="project-description">
+                        Draws the routing of a Traefik reverse proxy as one graph, from entrypoint to service. It shows
+                        which hosts are exposed without a login, which router takes a request, and where a URL ends up.
+                        Read-only: it never changes the routing.
+                    </p>
+
+                    <div class="venue-meta">
+                        <span>Open source (AGPL-3.0-or-later)</span>
+                    </div>
+
+                    <div class="publication-action-bar">
+                        <div class="publication-links">
+                            <a href="https://graefik.de/demo.html" target="_blank" rel="noopener"
+                               class="button-publication web">Live Demo</a>
+                            <a href="https://graefik.de/" target="_blank" rel="noopener"
+                               class="button-publication web">Website</a>
+                        </div>
+                        <div class="repository-links">
+                            <a href="https://github.com/JeuJeus/graefik" target="_blank" rel="noopener"
+                               class="button-publication repo">Repository (GitHub)</a>
                         </div>
                     </div>
                 </article>
