@@ -7,7 +7,7 @@
     --accent-color-dark: #004c73;
     --accent-color-really-light: aliceblue;
 
-    --color-white: #fff;
+    --color-contrast: #fff;
     --color-heading: #333;
 
     --color-border-light: #eee;
@@ -28,10 +28,10 @@
     --color-preprint-border: var(--color-border-somewhat-light);
     --color-skeleton-text: var(--color-pending-text);
     --color-card-outline: rgba(0, 0, 0, 0.05);
-    --color-qr-background: var(--color-white);
+    --color-qr-background: var(--color-contrast);
     --color-qr-border: var(--color-border-light);
     --color-tooltip-background: var(--color-text-primary);
-    --color-tooltip-text: var(--color-white);
+    --color-tooltip-text: var(--color-contrast);
     --color-shimmer-edge: rgba(255, 255, 255, 0);
     --color-shimmer-center: rgba(255, 255, 255, 0.5);
     --color-button-shadow: rgba(0, 0, 0, 0.15);
@@ -57,7 +57,7 @@
     --accent-color-dark: #059669;
     --accent-color-really-light: #064e3b;
 
-    --color-white: #000;
+    --color-contrast: #000;
     --color-heading: #ececec;
     --color-text-primary: #e5e5e5;
     --color-text-secondary: #9ca3af;
@@ -169,7 +169,7 @@ nav #dark-mode-toggle {
 
 nav #dark-mode-toggle:hover {
     background-color: var(--accent-color);
-    color: var(--color-white);
+    color: var(--color-contrast);
     border-color: var(--accent-color);
 }
 
@@ -293,7 +293,7 @@ h2 {
 
 .button-publication.doi, .pdf {
     background: var(--accent-color);
-    color: var(--color-white);
+    color: var(--color-contrast);
 }
 
 .button-publication.repo {
@@ -303,7 +303,7 @@ h2 {
 
 .button-publication.doi:hover, .pdf:hover, .repo:hover {
     background: var(--accent-color-dark);
-    color: var(--color-white);
+    color: var(--color-contrast);
     box-shadow: 0 2px 4px var(--color-button-shadow);
     transform: translateY(-1px);
 }
@@ -532,7 +532,7 @@ h2 {
     height: var(--commit-dot-size);
     flex: 0 0 var(--commit-dot-size);
     border-radius: 50%;
-    border: 2px solid var(--color-white);
+    border: 2px solid var(--color-contrast);
     box-shadow: 0 0 0 3px var(--color-dot-inner-shadow) inset, 0 1px 2px var(--color-dot-outer-shadow);
 }
 
@@ -582,7 +582,7 @@ h2 {
 }
 
 .git-graph .commit .commit-meta .commit-year-tag {
-    color: var(--color-white);
+    color: var(--color-contrast);
 }
 
 .git-graph #git-graph-expand-btn {
