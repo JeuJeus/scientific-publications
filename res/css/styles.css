@@ -264,6 +264,25 @@ h2 {
     margin: 0.25rem 0 0.75rem;
 }
 
+.project-card article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.project-screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+:root:not([data-theme="dark"]) .project-screenshot .dark-only,
+[data-theme="dark"] .project-screenshot .light-only {
+    display: none;
+}
+
 .publication-action-bar {
     display: flex;
     justify-content: space-between;
@@ -829,6 +848,11 @@ span.cmV2ZXJzZQ.cGhvbmUK:after {
         width: 0;
         justify-content: center;
         text-align: center;
+    }
+
+    .project-card article {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
     }
 
     .about-me-wrapper {

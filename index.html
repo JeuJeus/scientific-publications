@@ -434,32 +434,41 @@
     <section id="projects">
         <h2 aria-label="Projects"><span class="command-prompt">$</span> ls projects/ <span class="command-comment"># Projects</span></h2>
         <ul class="publication-list">
-            <li id="graefik" class="publication-card">
+            <li id="graefik" class="publication-card project-card">
                 <article>
-                    <h3 class="publication-title">
-                        Graefik: Traefik Routing as a Live Graph
-                    </h3>
+                    <a class="project-screenshot" href="https://graefik.de/demo.html" target="_blank" rel="noopener">
+                        <img class="light-only" src="./res/img/graefik-light.webp" width="1200" height="615"
+                             loading="lazy" alt="Graefik's interface: the routing graph from entrypoints through hosts to services, beside a list of exposed hosts, worst first">
+                        <img class="dark-only" src="./res/img/graefik-dark.webp" width="1200" height="615"
+                             loading="lazy" alt="Graefik's interface: the routing graph from entrypoints through hosts to services, beside a list of exposed hosts, worst first">
+                    </a>
 
-                    <p class="project-description">
-                        Draws the routing of a Traefik reverse proxy as one graph, from entrypoint to service. It shows
-                        which hosts are exposed without a login, which router takes a request, and where a URL ends up.
-                        Read-only: it never changes the routing.
-                    </p>
+                    <div>
+                        <h3 class="publication-title">
+                            Graefik: Traefik Routing as a Live Graph
+                        </h3>
 
-                    <div class="venue-meta">
-                        <span>Open source (AGPL-3.0-or-later)</span>
-                    </div>
+                        <p class="project-description">
+                            Draws the routing of a Traefik reverse proxy as one graph, from entrypoint to service. It shows
+                            which hosts are exposed without a login, which router takes a request, and where a URL ends up.
+                            Read-only: it never changes the routing.
+                        </p>
 
-                    <div class="publication-action-bar">
-                        <div class="publication-links">
-                            <a href="https://graefik.de/demo.html" target="_blank" rel="noopener"
-                               class="button-publication web">Live Demo</a>
-                            <a href="https://graefik.de/" target="_blank" rel="noopener"
-                               class="button-publication web">Website</a>
+                        <div class="venue-meta">
+                            <span>Open source (AGPL-3.0-or-later)</span>
                         </div>
-                        <div class="repository-links">
-                            <a href="https://github.com/JeuJeus/graefik" target="_blank" rel="noopener"
-                               class="button-publication repo">Repository (GitHub)</a>
+
+                        <div class="publication-action-bar">
+                            <div class="publication-links">
+                                <a href="https://graefik.de/demo.html" target="_blank" rel="noopener"
+                                   class="button-publication web">Live Demo</a>
+                                <a href="https://graefik.de/" target="_blank" rel="noopener"
+                                   class="button-publication web">Website</a>
+                            </div>
+                            <div class="repository-links">
+                                <a href="https://github.com/JeuJeus/graefik" target="_blank" rel="noopener"
+                                   class="button-publication repo">Repository (GitHub)</a>
+                            </div>
                         </div>
                     </div>
                 </article>
