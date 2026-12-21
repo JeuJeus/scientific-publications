@@ -1,28 +1,22 @@
 const BRANCHES = {
     life: {
-        color: {light: '#006699', dark: '#10b981'},
         mainBranch: true,
         branchOrder: 1,
         showFutureDot: true
     },
     academic: {
-        color: {light: '#66a3c2', dark: '#34d399'},
         branchOrder: 3,
         showFutureDot: true
     },
     work: {
-        color: {light: '#3385ad', dark: '#059669'},
         branchOrder: 4,
         showFutureDot: true
     },
     work2: {
-        color: {light: '#3993c1', dark: '#07b67f'},
         branchOrder: 2,
         showFutureDot: false
     },
 };
-
-const FALLBACK_COLOR = {light: '#999', dark: '#d0d0d0'};
 
 const MAIN_BRANCH = Object.keys(BRANCHES).find(name => BRANCHES[name].mainBranch);
 
@@ -44,24 +38,17 @@ const MAX_KINK_RATIO = 0.2;
 
 let isGraphExpanded = false;
 
-const isDarkTheme = () => {
-    const theme = document.documentElement.getAttribute('data-theme');
-    if (theme === 'dark' || theme === 'light') return theme === 'dark';
+const STUB_COLOR = 'var(--color-graph-stub)';
 
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-};
+const branchColor = branch => branch in BRANCHES ? `var(--color-branch-${branch})` : STUB_COLOR;
 
-/** Everything that depends on the current viewport and theme, read once per render. */
-const readRenderSettings = () => {
+/** Everything that depends on the current viewport, read once per render. */
+const readLayout = () => {
     const isMobile = window.innerWidth <= MOBILE_BREAKPOINT;
-    const theme = isDarkTheme() ? 'dark' : 'light';
-    const fallbackColor = FALLBACK_COLOR[theme];
 
     return Object.freeze({
         commitSpacing: isMobile ? 80 : 70,
         laneGap: isMobile ? 30 : 50,
-        fallbackColor,
-        branchColor: branch => BRANCHES[branch]?.color[theme] ?? fallbackColor,
     });
 };
 
@@ -83,13 +70,13 @@ const isHidden = element => !isGraphExpanded && element.dataset.defaultCollapsed
 const applyCommitVisibility = elements => elements
     .forEach(element => element.style.display = isHidden(element) ? 'none' : '');
 
-const positionCommits = (commits, settings) => new Map(commits.map((commit, index) => {
+const positionCommits = (commits, layout) => new Map(commits.map((commit, index) => {
     const lane = BRANCH_LANES.get(commit.branch) ?? 0;
     const rowFromTop = commits.length - 1 - index;
 
     return [commit.id, {
-        x: GRAPH_LEFT_PADDING + lane * settings.laneGap,
-        y: settings.commitSpacing / 2 + rowFromTop * settings.commitSpacing,
+        x: GRAPH_LEFT_PADDING + lane * layout.laneGap,
+        y: layout.commitSpacing / 2 + rowFromTop * layout.commitSpacing,
     }];
 }));
 
@@ -109,32 +96,36 @@ const createPath = attributes => {
     return path;
 };
 
-const createLine = (d, color, opacity) => createPath({
-    d,
-    stroke: color,
-    'stroke-width': '3',
-    fill: 'none',
-    'stroke-linecap': 'round',
-    opacity,
-});
-
-/** A link takes the colour of the side branch it belongs to, if there is one. */
-const linkColor = (child, parent, settings) => {
-    const sideBranch = [parent.branch, child.branch].find(branch => branch !== MAIN_BRANCH);
-    return settings.branchColor(sideBranch ?? MAIN_BRANCH);
+const createLine = (d, color, opacity) => {
+    const line = createPath({
+        d,
+        'stroke-width': '3',
+        fill: 'none',
+        'stroke-linecap': 'round',
+        opacity,
+    });
+    // set as style, because var() is not reliable in SVG attributes
+    line.style.stroke = color;
+    return line;
 };
 
-const createParentLink = (child, childPosition, parent, parentPosition, settings) => {
+/** A link takes the colour of the side branch it belongs to, if there is one. */
+const linkColor = (child, parent) => {
+    const sideBranch = [parent.branch, child.branch].find(branch => branch !== MAIN_BRANCH);
+    return branchColor(sideBranch ?? MAIN_BRANCH);
+};
+
+const createParentLink = (child, childPosition, parent, parentPosition, layout) => {
     const d = child.branch === parent.branch
         ? straightPath(childPosition, parentPosition)
-        : kinkedPath(childPosition, parentPosition, settings.laneGap);
+        : kinkedPath(childPosition, parentPosition, layout.laneGap);
 
-    return createLine(d, linkColor(child, parent, settings), '0.95');
+    return createLine(d, linkColor(child, parent), '0.95');
 };
 
 /** A short dotted line leaving a commit; direction is -1 for up (future) and 1 for down (history). */
-const createStub = (position, direction, color, settings) => {
-    const end = {x: position.x, y: position.y + direction * settings.commitSpacing * STUB_LENGTH_RATIO};
+const createStub = (position, direction, color, layout) => {
+    const end = {x: position.x, y: position.y + direction * layout.commitSpacing * STUB_LENGTH_RATIO};
     const stub = createLine(straightPath(position, end), color, '0.4');
     stub.setAttribute('stroke-dasharray', '4,6');
     return stub;
@@ -152,18 +143,18 @@ const isTopOfBranch = (commit, commits) => !commits
 const showsFuture = (commit, commits) =>
     isTopOfBranch(commit, commits) && (BRANCHES[commit.branch]?.showFutureDot ?? true);
 
-const createCommitLinks = (commit, graph, settings) => {
+const createCommitLinks = (commit, graph, layout) => {
     const position = graph.positions.get(commit.id);
 
     const links = commit.parents
         .filter(id => graph.positions.has(id))
-        .map(id => createParentLink(commit, position, graph.commitsById.get(id), graph.positions.get(id), settings));
+        .map(id => createParentLink(commit, position, graph.commitsById.get(id), graph.positions.get(id), layout));
 
     if (hasHiddenHistory(commit, graph)) {
-        links.push(createStub(position, 1, settings.fallbackColor, settings));
+        links.push(createStub(position, 1, STUB_COLOR, layout));
     }
     if (showsFuture(commit, graph.commits)) {
-        links.push(createStub(position, -1, settings.branchColor(commit.branch), settings));
+        links.push(createStub(position, -1, branchColor(commit.branch), layout));
     }
 
     return links;
@@ -182,7 +173,7 @@ const placeCommitElement = (commit, {x, y}, color) => {
     yearTag.style.color = color;
 };
 
-const readGraph = (elements, settings) => {
+const readGraph = (elements, layout) => {
     const commits = elements
         .filter(element => !isHidden(element))
         .map(toCommit)
@@ -192,18 +183,18 @@ const readGraph = (elements, settings) => {
         commits,
         commitsById: new Map(commits.map(commit => [commit.id, commit])),
         allIds: new Set(elements.map(element => element.dataset.id)),
-        positions: positionCommits(commits, settings),
+        positions: positionCommits(commits, layout),
         oldestOrder: commits[0]?.order,
     };
 };
 
-const reserveMessageOffset = settings => {
-    const offset = GRAPH_LEFT_PADDING + (BRANCH_LANES.size - 1) * settings.laneGap + MESSAGE_GAP;
+const reserveMessageOffset = layout => {
+    const offset = GRAPH_LEFT_PADDING + (BRANCH_LANES.size - 1) * layout.laneGap + MESSAGE_GAP;
     document.documentElement.style.setProperty('--graph-message-offset', `${offset}px`);
 };
 
-const resizeCanvas = (container, canvas, commitCount, settings) => {
-    const height = Math.max(MIN_GRAPH_HEIGHT, commitCount * settings.commitSpacing + BUTTON_HEIGHT_SPACE);
+const resizeCanvas = (container, canvas, commitCount, layout) => {
+    const height = Math.max(MIN_GRAPH_HEIGHT, commitCount * layout.commitSpacing + BUTTON_HEIGHT_SPACE);
     container.style.minHeight = `${height}px`;
 
     canvas.setAttribute('width', container.clientWidth);
@@ -231,31 +222,26 @@ const renderGitGraph = () => {
     const container = document.getElementById('graph-container');
     const canvas = document.getElementById('graph-canvas');
     const elements = Array.from(container.querySelectorAll('.commit'));
-    const settings = readRenderSettings();
-    const graph = readGraph(elements, settings);
+    const layout = readLayout();
+    const graph = readGraph(elements, layout);
 
-    reserveMessageOffset(settings);
+    reserveMessageOffset(layout);
     applyCommitVisibility(elements);
-    resizeCanvas(container, canvas, graph.commits.length, settings);
+    resizeCanvas(container, canvas, graph.commits.length, layout);
 
     graph.commits.forEach(commit =>
-        placeCommitElement(commit, graph.positions.get(commit.id), settings.branchColor(commit.branch)));
-    canvas.replaceChildren(...graph.commits.flatMap(commit => createCommitLinks(commit, graph, settings)));
+        placeCommitElement(commit, graph.positions.get(commit.id), branchColor(commit.branch)));
+    canvas.replaceChildren(...graph.commits.flatMap(commit => createCommitLinks(commit, graph, layout)));
 
     updateExpandButton(container);
 };
 
 window.addEventListener('resize', renderGitGraph);
 
-window.addEventListener('color-scheme-toggle', event => {
-    if (event.detail.key === 'theme') renderGitGraph();
-});
-
 window.addEventListener('storage', event => {
     if (event.key !== 'theme') return;
 
     document.documentElement.setAttribute('data-theme', event.newValue);
-    renderGitGraph();
 });
 
 document.addEventListener('DOMContentLoaded', renderGitGraph);
