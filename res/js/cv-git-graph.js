@@ -239,10 +239,4 @@ const renderGitGraph = () => {
 
 window.addEventListener('resize', renderGitGraph);
 
-window.addEventListener('storage', event => {
-    if (event.key !== 'theme') return;
-
-    document.documentElement.setAttribute('data-theme', event.newValue);
-});
-
 document.addEventListener('DOMContentLoaded', renderGitGraph);

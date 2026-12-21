@@ -18,5 +18,11 @@ const bindThemeToggles = () => document
     .querySelectorAll('[data-action="toggle-theme"]')
     .forEach(button => button.addEventListener('click', toggleTheme));
 
+/** Follows theme changes made in other tabs; the key is null when the whole storage was cleared. */
+const syncTheme = event => {
+    if (event.key === 'theme' || event.key === null) initTheme();
+};
+
 initTheme();
+window.addEventListener('storage', syncTheme);
 document.addEventListener('DOMContentLoaded', bindThemeToggles);
