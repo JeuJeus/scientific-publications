@@ -611,6 +611,9 @@ h2 {
     width: 100%;
     text-align: center;
     cursor: pointer;
+    padding: 0;
+    background: none;
+    border: none;
     color: var(--color-text-secondary);
     font-style: italic;
     font-size: 0.9rem;

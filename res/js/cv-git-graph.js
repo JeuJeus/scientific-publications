@@ -207,7 +207,8 @@ const toggleHistory = () => {
 };
 
 const createExpandButton = container => {
-    const button = document.createElement('div');
+    const button = document.createElement('button');
+    button.type = 'button';
     button.id = EXPAND_BUTTON_ID;
     button.addEventListener('click', toggleHistory);
     return container.appendChild(button);
