@@ -49,6 +49,9 @@
             },
             {
               "@id": "https://julius.figge.eu/#graefik"
+            },
+            {
+              "@id": "https://julius.figge.eu/#syncthing-extended-exporter"
             }
           ]
         },
@@ -197,6 +200,19 @@
           "name": "Graefik",
           "description": "Draws Traefik v3 routing as a live graph, read-only from the Traefik API.",
           "codeRepository": "https://github.com/JeuJeus/graefik",
+          "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+          "author": {
+            "@id": "https://julius.figge.eu/#me"
+          }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://julius.figge.eu/#syncthing-extended-exporter",
+          "url": "https://github.com/JeuJeus/syncthing-extended-exporter",
+          "name": "Syncthing Extended Exporter",
+          "description": "Prometheus exporter, alert rules and Grafana dashboard that alert when a device stops backing up to a Syncthing server.",
+          "codeRepository": "https://github.com/JeuJeus/syncthing-extended-exporter",
+          "programmingLanguage": "Python",
           "license": "https://www.gnu.org/licenses/agpl-3.0.html",
           "author": {
             "@id": "https://julius.figge.eu/#me"
@@ -469,6 +485,40 @@
                             <div class="repository-links">
                                 <a href="https://github.com/JeuJeus/graefik" target="_blank" rel="noopener"
                                    class="button-publication repo">Repository (GitHub)</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </li>
+            <li id="syncthing-extended-exporter" class="publication-card project-card">
+                <article>
+                    <a class="project-screenshot" href="https://github.com/JeuJeus/syncthing-extended-exporter" target="_blank" rel="noopener">
+                        <img class="light-only" src="./res/img/syncthing-extended-exporter-light.webp" width="1200" height="615"
+                             loading="lazy" alt="The Grafana dashboard: status tiles for devices and folders, a table of devices with last seen and completion, and timelines of device connections and folder states">
+                        <img class="dark-only" src="./res/img/syncthing-extended-exporter-dark.webp" width="1200" height="615"
+                             loading="lazy" alt="The Grafana dashboard: status tiles for devices and folders, a table of devices with last seen and completion, and timelines of device connections and folder states">
+                    </a>
+
+                    <div>
+                        <h3 class="publication-title">
+                            Syncthing Extended Exporter: Alerts When Backups Stop
+                        </h3>
+
+                        <p class="project-description">
+                            A Prometheus exporter, alert rules and a Grafana dashboard for a Syncthing server used as a
+                            family backup. It sends an alert when a device stops connecting, stops sharing a folder or
+                            falls behind. Nothing has to be installed on the devices being backed up.
+                        </p>
+
+                        <div class="venue-meta">
+                            <span>Open source (AGPL-3.0)</span>
+                        </div>
+
+                        <div class="publication-action-bar">
+                            <div class="publication-links"></div>
+                            <div class="repository-links">
+                                <a href="https://github.com/JeuJeus/syncthing-extended-exporter" target="_blank"
+                                   rel="noopener" class="button-publication repo">Repository (GitHub)</a>
                             </div>
                         </div>
                     </div>

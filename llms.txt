@@ -11,6 +11,7 @@
 ## Projects
 
 - [Graefik](https://graefik.de/): open source tool that draws Traefik v3 routing as a live graph, read-only from the Traefik API. [Live demo](https://graefik.de/demo.html), [source code](https://github.com/JeuJeus/graefik).
+- [Syncthing Extended Exporter](https://github.com/JeuJeus/syncthing-extended-exporter): open source Prometheus exporter, alert rules and Grafana dashboard that alert when a device stops backing up to a Syncthing server.
 
 ## Profiles
 
